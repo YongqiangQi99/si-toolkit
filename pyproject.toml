@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "si-toolkit"
+version = "1.0.0"
+description = "平滑 SI 模型（Smoothed SI model）：带单调三次（PCHIP）平滑的生境适宜度指数（HSI）工具包"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Junwei Zhou" },
+]
+keywords = [
+    "habitat suitability index",
+    "HSI",
+    "piecewise-linear interpolation",
+    "monotone cubic interpolation",
+    "PCHIP",
+    "cubic Hermite",
+    "environmental flow",
+    "ecology",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+# numpy/scipy 承载几何与审计；matplotlib 为可选，仅由 si_toolkit.plotting（绘图）导入——
+# 库、审计、检查与桌面应用无需它即可运行。
+dependencies = [
+    "numpy>=1.20",
+    "scipy>=1.6",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.4"]
+# 仅 scripts/verify_against_r16.py 需要（需要不可再分发的 ecorest RData，未随包发布）
+verify = ["pandas", "rdata"]
+dev = ["pytest>=7", "matplotlib>=3.4"]
+
+[project.urls]
+Repository = "https://github.com/<your-org>/si-toolkit"
+Paper = "https://doi.org/10.1111/2041-210X.00000"  # replace on publication
+
+[project.scripts]
+si-toolkit = "si_toolkit.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+si_toolkit = [
+    "web/*.html",
+    "web/*.js",
+    "web/*.css",
+    "data/*.csv",
+    "data/*.json",
+    "py.typed",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+# Python artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# figures written by the examples (regenerable)
+examples/*.png
+
+# local scratch
+*.tmp
+.DS_Store

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoothed SI model</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">SI</span>
+    <div>
+      <h1>Smoothed SI model</h1>
+      <p class="sub">Habitat Suitability Index toolkit &middot; by Junwei Zhou</p>
+    </div>
+  </div>
+  <nav>
+    <button class="tab active" data-tab="studio">Curve studio</button>
+    <button class="tab" data-tab="library">Library</button>
+    <button class="tab" data-tab="theorems">Theorems</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ---------------------------------------------------------- 工作台 studio -->
+  <section id="studio" class="panel active">
+    <div class="toolbar">
+      <label for="curve-select">Example curve</label>
+      <select id="curve-select"></select>
+      <button id="btn-calculate" class="primary">Calculate</button>
+      <span id="calc-status" class="status hidden" role="status">Calculating&hellip;</span>
+      <span class="spacer"></span>
+      <button id="btn-audit-custom" class="ghost">Audit a custom curve</button>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h2 id="curve-title">Curve</h2>
+        <p id="curve-meta" class="meta"></p>
+        <div class="figswitch">
+          <button class="fswitch active" data-style="curve">full curve</button>
+          <button class="fswitch" data-style="band">transition zoom</button>
+        </div>
+        <img id="curve-figure" alt="curve figure">
+      </div>
+      <div class="card">
+        <h2>Audit</h2>
+        <table class="kv" id="audit-table"></table>
+        <h3>Transition branches</h3>
+        <table class="grid" id="branch-table"></table>
+        <p class="fine" id="curve-source"></p>
+      </div>
+    </div>
+    <div id="custom-box" class="card hidden">
+      <h2>Custom curve</h2>
+      <p class="fine">Paste control points, one <code>x,y</code> pair per line
+        (at least 3 pairs, x increasing, y in [0,1]).</p>
+      <textarea id="custom-input" rows="7" spellcheck="false">0,0
+1,0
+2,1
+3,1
+4,0
+5,0</textarea>
+      <div class="toolbar">
+        <label for="custom-method">Convention</label>
+        <select id="custom-method">
+          <option value="exact">exact (Table 5 of the paper)</option>
+          <option value="grid">grid (library audit)</option>
+        </select>
+        <label for="custom-domain">Domain</label>
+        <input id="custom-domain" size="10" placeholder="e.g. 0,10">
+        <button id="btn-run-custom">Run audit</button>
+      </div>
+      <pre id="custom-output" class="hidden"></pre>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- 库 library -->
+  <section id="library" class="panel">
+    <div class="toolbar">
+      <input id="q-species" size="18" placeholder="species">
+      <input id="q-model" size="18" placeholder="model">
+      <input id="q-knots" size="8" placeholder="knots">
+      <input id="q-min" size="6" placeholder="min c">
+      <input id="q-max" size="6" placeholder="max c">
+      <button id="btn-query">Filter</button>
+      <button id="btn-reset" class="ghost">Reset</button>
+      <span class="spacer"></span>
+      <span id="lib-count" class="fine"></span>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h2>Library at a glance</h2>
+        <table class="kv" id="lib-summary"></table>
+        <div class="figswitch">
+          <button class="lswitch active" data-kind="histogram">contraction histogram</button>
+          <button class="lswitch" data-kind="knots">vs break points</button>
+        </div>
+        <img id="lib-figure" alt="library figure">
+      </div>
+      <div class="card">
+        <h2>Curves</h2>
+        <div class="scroll">
+          <table class="grid" id="lib-table"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------- 定理 theorems -->
+  <section id="theorems" class="panel">
+    <div class="card wide">
+      <h2>Executable verification of the paper&rsquo;s analytic claims</h2>
+      <p class="fine">Every claim below is recomputed by this package from
+        first principles; the tests in <code>tests/</code> assert the same
+        numbers on every run.</p>
+      <table class="grid" id="check-table"></table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="version"></span>
+  <span class="spacer"></span>
+  <span>Code: MIT &middot; data: derived measurements (provenance in the manuscript)</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

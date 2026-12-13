@@ -1,0 +1,110 @@
+/* si_toolkit 桌面应用——浅色主题，无外部资源 */
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #1a1a2e;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #c0392b;
+  --accent-soft: #fdf2f0;
+  --ok: #1e7e34;
+  --bad: #c0392b;
+  --band: #f5b041;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.5 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px 22px; background: var(--card);
+  border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 10px; background: var(--ink);
+  color: #fff; display: grid; place-items: center; font-weight: 700;
+  letter-spacing: 0.5px;
+}
+h1 { font-size: 17px; margin: 0; }
+.sub { margin: 0; font-size: 12px; color: var(--muted); }
+nav { display: flex; gap: 6px; }
+.tab, .fswitch, .lswitch, button {
+  font: inherit; border: 1px solid var(--line); background: #fff;
+  color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+.tab.active, .fswitch.active, .lswitch.active {
+  background: var(--ink); color: #fff; border-color: var(--ink);
+}
+button.ghost { background: transparent; color: var(--muted); }
+button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+button.primary:hover { background: #2a2a44; }
+button.primary:disabled { opacity: 0.55; cursor: progress; }
+button:hover { border-color: var(--ink); }
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; color: var(--ink);
+}
+.status.error { color: var(--bad); }
+.status.busy::before {
+  content: ''; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--line); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+main { padding: 18px 22px 40px; max-width: 1280px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; }
+.toolbar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.toolbar label { font-size: 12px; color: var(--muted); }
+input, select, textarea {
+  font: inherit; padding: 6px 8px; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; color: var(--ink);
+}
+textarea { width: 100%; font-family: ui-monospace, Consolas, monospace;
+  font-size: 12.5px; }
+.spacer { flex: 1; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 18px;
+}
+.card.wide { grid-column: 1 / -1; }
+.card h2 { font-size: 15px; margin: 0 0 10px; }
+.card h3 { font-size: 13px; margin: 16px 0 6px; color: var(--muted); }
+.meta { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+.fine { font-size: 12px; color: var(--muted); }
+img { max-width: 100%; height: auto; display: block; margin: 10px auto 0; }
+.figswitch { display: flex; gap: 6px; margin: 10px 0 4px; }
+.figswitch button { font-size: 12px; padding: 4px 10px; }
+table { border-collapse: collapse; width: 100%; }
+.kv td { padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.kv td:first-child { color: var(--muted); width: 58%; }
+.kv td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.grid { font-size: 12.5px; }
+.grid th {
+  text-align: left; padding: 6px 8px; border-bottom: 2px solid var(--line);
+  color: var(--muted); font-weight: 600; white-space: nowrap;
+}
+.grid td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.grid tr:hover td { background: var(--accent-soft); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pass { color: var(--ok); font-weight: 600; }
+.fail { color: var(--bad); font-weight: 600; }
+.scroll { max-height: 560px; overflow: auto; border: 1px solid var(--line);
+  border-radius: 8px; }
+.hidden { display: none !important; }
+pre {
+  background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 8px;
+  font-size: 12px; overflow: auto;
+}
+footer {
+  display: flex; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12px; background: var(--card);
+}
+code { background: #eef2f7; padding: 1px 5px; border-radius: 5px; font-size: 12px; }

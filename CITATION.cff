@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "如果你使用本软件，请按下述方式引用。"
+title: "si-toolkit: Smoothed SI model"
+abstract: >-
+  周俊伟编写的平滑（单调三次、PCHIP）适宜度指数模型 Python 工具包。提供平滑阶跃核与两种插值
+  约定、解析论断的可执行检查（29.0% 模糊带收缩、sqrt(3)/18 偏差界、1.5 倍斜率峰值、
+  PCHIP–核等价）、对任意列表化 SI 曲线量测"线性税"的审计、十条示例曲线、对 ecorest 中官方
+  USFWS HSI 模型的 1426 条曲线审计，以及一个零依赖桌面网页应用。
+type: software
+authors:
+  - family-names: Zhou
+    given-names: Junwei
+    orcid: "https://orcid.org/0000-0000-0000-0000"  # 发布后替换为真实 ORCID
+repository-code: "https://github.com/<your-org>/si-toolkit"
+url: "https://github.com/<your-org>/si-toolkit"
+license: MIT
+version: 1.0.0
+date-released: "2026-10-29"
+keywords:
+  - habitat suitability index
+  - HSI
+  - piecewise-linear interpolation
+  - monotone cubic interpolation
+  - PCHIP
+  - cubic Hermite interpolation
+  - smoothed SI model
