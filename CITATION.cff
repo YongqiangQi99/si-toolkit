@@ -10,9 +10,8 @@ type: software
 authors:
   - family-names: Zhou
     given-names: Junwei
-    orcid: "https://orcid.org/0000-0000-0000-0000"  # 发布后替换为真实 ORCID
-repository-code: "https://github.com/<your-org>/si-toolkit"
-url: "https://github.com/<your-org>/si-toolkit"
+repository-code: "https://github.com/YongqiangQi99/si-toolkit"
+url: "https://github.com/YongqiangQi99/si-toolkit"
 license: MIT
 version: 1.0.0
 date-released: "2026-10-29"
