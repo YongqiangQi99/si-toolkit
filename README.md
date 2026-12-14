@@ -161,11 +161,11 @@ Project/
   author = {Zhou, Junwei},
   year   = {2026},
   note   = {Version 1.0.0},
-  doi    = {10.5281/zenodo.0000000}   # 发布后替换为存档 DOI
+  doi    = {10.5281/zenodo.25189151}
 }
 ```
 
-在 Zenodo 归档一次发行版（与 GitHub 关联，一键），并替换 `CITATION.cff`、本 README 与论文"代码可用性"声明中的 DOI。
+代码已归档于 Zenodo（概念 DOI：https://doi.org/10.5281/zenodo.25189151，指向所有版本的最新一版）。
 
 ## 许可证
 

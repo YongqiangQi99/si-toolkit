@@ -14,6 +14,8 @@ repository-code: "https://github.com/YongqiangQi99/si-toolkit"
 url: "https://github.com/YongqiangQi99/si-toolkit"
 license: MIT
 version: 1.0.0
+doi: 10.5281/zenodo.25189152
+concept-doi: 10.5281/zenodo.25189151
 date-released: "2026-10-29"
 keywords:
   - habitat suitability index
